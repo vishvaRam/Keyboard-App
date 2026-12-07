@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDI Video Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tone.js MIDI Parser -->
+    <script src="https://unpkg.com/@tonejs/midi"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 1080p Canvas -->
+        <canvas id="visualizer" width="1920" height="1080"></canvas>
+        <audio id="audio-player" style="display: none;"></audio>
+        
+        <!-- UI Overlay -->
+        <div class="controls-panel">
+            <h1>MIDI Visualizer</h1>
+            
+            <div class="control-group">
+                <label for="midi-upload" class="btn primary-btn">Upload MIDI File</label>
+                <input type="file" id="midi-upload" accept=".mid,.midi" style="display: none;">
+                <span id="file-name" class="file-name">No file selected</span>
+            </div>
+
+            <div class="control-group">
+                <label for="audio-upload" class="btn primary-btn" style="background: #10b981; border-color: #10b981;">Upload Audio Sync (Optional)</label>
+                <input type="file" id="audio-upload" accept="audio/*" style="display: none;">
+                <span id="audio-file-name" class="file-name">No audio selected</span>
+            </div>
+
+            <div class="control-group slider-group">
+                <label>Speed (<span id="speed-value">1.0x</span>)</label>
+                <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1">
+            </div>
+
+            <div class="control-group">
+                <label style="font-size: 0.875rem; color: #a0a0a0; margin-bottom: 0.25rem;">Target Audio Tempo (BPM)</label>
+                <input type="number" id="audio-bpm" class="input-field" value="120" step="0.1">
+            </div>
+
+            <div class="control-group colors-group">
+                <div class="color-picker-wrapper">
+                    <label>Left Hand</label>
+                    <input type="color" id="color-left" value="#00d2ff">
+                </div>
+                <div class="color-picker-wrapper">
+                    <label>Right Hand</label>
+                    <input type="color" id="color-right" value="#ffb300">
+                </div>
+            </div>
+
+            <div class="control-group toggle-group">
+                <label class="switch">
+                    <input type="checkbox" id="particles-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span>Enable Particles</span>
+            </div>
+
+            <div class="control-group toggle-group">
+                <label class="switch">
+                    <input type="checkbox" id="glow-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span>Enable Glow</span>
+            </div>
+
+            <div class="control-group actions">
+                <button id="play-btn" class="btn" disabled>Play</button>
+                <button id="stop-btn" class="btn" disabled>Stop</button>
+                <button id="record-btn" class="btn record-btn" disabled>Record Video</button>
+            </div>
+            
+            <div id="status" class="status-message">Waiting for file...</div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
